@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital Readmission Analysis</title>
+<meta name="description" content="Case study: exploratory hospital readmission analysis of 41,658 records using Tableau and Python.">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../css/style.css">
+<style>
+.wrap{max-width:880px;margin:0 auto;padding:32px 16px;color:#374151;line-height:1.65;font-size:15px}
+.wrap h1{color:#1a1a2e;font-size:clamp(28px,5vw,40px);line-height:1.2;margin:16px 0 8px}
+.wrap h2{color:#1a1a2e;font-size:22px;margin:40px 0 12px;border-left:3px solid #2563eb;padding-left:12px}
+.wrap a{color:#2563eb} .wrap ul{padding-left:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0}
+.kpi{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px}
+.kpi b{display:block;font-size:24px;color:#1a1a2e} .kpi span{font-size:13px;color:#4b5563}
+.chart{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin:0 0 16px}
+.chart figcaption{font-weight:700;color:#1a1a2e;margin-bottom:8px}
+.chart table{width:100%;border-collapse:collapse;font-size:13px}
+.chart th,.chart td{padding:6px 6px;text-align:left;font-weight:400;color:#374151}
+.chart thead th{font-size:11px;color:#6b7280} .chart tbody th{width:28%}
+.chart .track{width:44%;padding-left:0;border-left:1px solid #9ca3af}
+.chart .track span{display:block;height:14px;background:#2563eb;border-radius:0 4px 4px 0}
+.chart .track span:hover{background:#1d4ed8} .chart .num{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:#6b7280;margin:8px 0 0}
+@media(max-width:480px){.chart .n,.chart thead th:last-child{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a href="../../index.html">&larr; back to portfolio</a>
+<h1>Hospital readmission analysis</h1>
+<p>An exploratory look at which groups in a hospital dataset show higher readmission rates.</p>
+<div class="kpis">
+<div class="kpi"><b>41,658</b><span>records analyzed</span></div>
+<div class="kpi"><b>8.2%</b><span>marked readmitted (3,434)</span></div>
+<div class="kpi"><b>4.31 vs 3.75</b><span>average days in hospital, readmitted vs not</span></div>
+<div class="kpi"><b>14.72 vs 13.81</b><span>average medications, readmitted vs not</span></div>
+</div>
+<h2>Question</h2>
+<p>How do readmitted records differ from the rest by service utilization, age, disease category, length of stay and medication count?</p>
+<h2>Tools and method</h2>
+<ul>
+<li><strong>Tableau:</strong> six worksheets on two dashboards covering readmission counts, age groups, disease categories, time in hospital, medications and service utilization, with calculated fields for counts and missing values.</li>
+<li><strong>Python:</strong> the rates and averages on this page were calculated from the workbook's data extract so groups of different sizes can be compared. The charts here are web charts, not Tableau screenshots.</li>
+</ul>
+<p><a href="https://public.tableau.com/app/profile/michael.b6319" target="_blank" rel="noopener noreferrer">My Tableau Public profile</a></p>
+<h2>Findings</h2>
+<figure class="chart"><figcaption>Readmission rate by service utilization</figcaption><table><thead><tr><th>Group</th><th>Readmission rate</th><th class="num">Rate</th><th class="num">Records</th></tr></thead><tbody><tr><th scope="row">Never</th><td class="track"><span style="width:67.3%" title="Never: 7.6% of 33,043 records"></span></td><td class="num">7.6%</td><td class="num n">33,043</td></tr><tr><th scope="row">Once</th><td class="track"><span style="width:91.9%" title="Once: 10.4% of 6,079 records"></span></td><td class="num">10.4%</td><td class="num n">6,079</td></tr><tr><th scope="row">Twice</th><td class="track"><span style="width:100.0%" title="Twice: 11.3% of 2,536 records"></span></td><td class="num">11.3%</td><td class="num n">2,536</td></tr></tbody></table><p class="note">The rate rises from 7.6% (Never) to 11.3% (Twice).</p></figure>
+<figure class="chart"><figcaption>Readmission rate by age group</figcaption><table><thead><tr><th>Group</th><th>Readmission rate</th><th class="num">Rate</th><th class="num">Records</th></tr></thead><tbody><tr><th scope="row">20-30</th><td class="track"><span style="width:77.7%" title="20-30: 8.8% of 1,160 records"></span></td><td class="num">8.8%</td><td class="num n">1,160</td></tr><tr><th scope="row">30-40</th><td class="track"><span style="width:52.0%" title="30-40: 5.9% of 527 records"></span></td><td class="num">5.9%</td><td class="num n">527</td></tr><tr><th scope="row">40-50</th><td class="track"><span style="width:48.2%" title="40-50: 5.5% of 1,502 records"></span></td><td class="num">5.5%</td><td class="num n">1,502</td></tr><tr><th scope="row">50-60</th><td class="track"><span style="width:56.2%" title="50-60: 6.4% of 3,902 records"></span></td><td class="num">6.4%</td><td class="num n">3,902</td></tr><tr><th scope="row">60-70</th><td class="track"><span style="width:56.1%" title="60-70: 6.3% of 7,327 records"></span></td><td class="num">6.3%</td><td class="num n">7,327</td></tr><tr><th scope="row">70-80</th><td class="track"><span style="width:72.3%" title="70-80: 8.2% of 9,316 records"></span></td><td class="num">8.2%</td><td class="num n">9,316</td></tr><tr><th scope="row">80-90</th><td class="track"><span style="width:85.0%" title="80-90: 9.6% of 10,883 records"></span></td><td class="num">9.6%</td><td class="num n">10,883</td></tr><tr><th scope="row">90-100</th><td class="track"><span style="width:87.5%" title="90-100: 9.9% of 7,041 records"></span></td><td class="num">9.9%</td><td class="num n">7,041</td></tr></tbody></table><p class="note">The two oldest groups have the highest rates, but the pattern does not rise steadily with age.</p></figure>
+<figure class="chart"><figcaption>Readmission rate by disease category</figcaption><table><thead><tr><th>Group</th><th>Readmission rate</th><th class="num">Rate</th><th class="num">Records</th></tr></thead><tbody><tr><th scope="row">Musculoskeletal</th><td class="track"><span style="width:86.9%" title="Musculoskeletal: 9.8% of 2,827 records"></span></td><td class="num">9.8%</td><td class="num n">2,827</td></tr><tr><th scope="row">Injury</th><td class="track"><span style="width:81.1%" title="Injury: 9.2% of 2,222 records"></span></td><td class="num">9.2%</td><td class="num n">2,222</td></tr><tr><th scope="row">Respiratory</th><td class="track"><span style="width:80.7%" title="Respiratory: 9.1% of 12,241 records"></span></td><td class="num">9.1%</td><td class="num n">12,241</td></tr><tr><th scope="row">Circulatory</th><td class="track"><span style="width:70.9%" title="Circulatory: 8.0% of 7,430 records"></span></td><td class="num">8.0%</td><td class="num n">7,430</td></tr><tr><th scope="row">Genitourinary</th><td class="track"><span style="width:70.8%" title="Genitourinary: 8.0% of 2,732 records"></span></td><td class="num">8.0%</td><td class="num n">2,732</td></tr><tr><th scope="row">Other</th><td class="track"><span style="width:66.8%" title="Other: 7.6% of 1,587 records"></span></td><td class="num">7.6%</td><td class="num n">1,587</td></tr><tr><th scope="row">Neoplasms</th><td class="track"><span style="width:65.8%" title="Neoplasms: 7.4% of 2,188 records"></span></td><td class="num">7.4%</td><td class="num n">2,188</td></tr><tr><th scope="row">Digestive</th><td class="track"><span style="width:62.3%" title="Digestive: 7.1% of 10,431 records"></span></td><td class="num">7.1%</td><td class="num n">10,431</td></tr></tbody></table><p class="note">Rates range from 7.1% (Digestive) to 9.8% (Musculoskeletal).</p></figure>
+<h2>What I would do next</h2>
+<ul>
+<li>Test whether the service utilization difference holds after accounting for age and disease category.</li>
+<li>Confirm how readmission and service utilization are defined, including the follow-up window.</li>
+<li>Check for repeat records from the same person before drawing patient-level conclusions.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>These are associations in one dataset. They do not show cause and are not clinical guidance.</li>
+<li>No significance testing has been done.</li>
+<li>Admission type and admission source are excluded because their labels failed consistency checks.</li>
+</ul>
+</main>
+</body>
+</html>
