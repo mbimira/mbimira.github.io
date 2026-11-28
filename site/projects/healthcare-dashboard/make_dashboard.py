@@ -1,22 +1,34 @@
-"""Generate dashboard mockup images for healthcare operations BI case study."""
+"""Generate sharper dashboard mockup images for healthcare operations BI case study."""
 import csv
 import os
-from collections import defaultdict
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.gridspec import GridSpec
+from matplotlib.ticker import FuncFormatter
 
-NAVY = "#1a1a2e"
-BLUE = "#2563eb"
-GREEN = "#10b981"
+# ---- Palette (cleaner, Tableau-inspired) ----
+NAVY   = "#111827"
+BLUE   = "#2563eb"
+GREEN  = "#10b981"
 ORANGE = "#f59e0b"
-RED = "#ef4444"
-GRAY = "#e5e7eb"
-LIGHT = "#f8fafc"
-DARK_TEXT = "#374151"
+RED    = "#ef4444"
+GRAY   = "#e5e7eb"
+BORDER = "#d1d5db"
+MUTED  = "#6b7280"
+INK    = "#374151"
+
+plt.rcParams.update({
+    "font.family": "DejaVu Sans",
+    "font.size": 10,
+    "axes.edgecolor": BORDER,
+    "axes.labelcolor": INK,
+    "xtick.color": INK,
+    "ytick.color": INK,
+    "text.color": INK,
+})
 
 os.makedirs("images", exist_ok=True)
 
@@ -44,30 +56,35 @@ def kpi_card(ax, title, value, subtitle, color=BLUE):
     ax.set_ylim(0, 1)
     ax.axis("off")
     ax.add_patch(mpatches.FancyBboxPatch(
-        (0.02, 0.02), 0.96, 0.96,
-        boxstyle="round,pad=0.02,rounding_size=0.08",
-        facecolor="white", edgecolor=GRAY, linewidth=1
+        (0.03, 0.05), 0.94, 0.90,
+        boxstyle="round,pad=0.01,rounding_size=0.10",
+        facecolor="white", edgecolor=BORDER, linewidth=1
     ))
-    ax.text(0.5, 0.72, title, ha="center", va="center", fontsize=8.5,
-            color=DARK_TEXT, fontweight="600", transform=ax.transAxes)
-    ax.text(0.5, 0.42, value, ha="center", va="center", fontsize=20,
+    ax.add_patch(mpatches.FancyBboxPatch(
+        (0.03, 0.78), 0.06, 0.14,
+        boxstyle="round,pad=0.01,rounding_size=0.06",
+        facecolor=color, edgecolor="none"
+    ))
+    ax.text(0.5, 0.62, title, ha="center", va="center", fontsize=8,
+            color=MUTED, fontweight="600", transform=ax.transAxes)
+    ax.text(0.5, 0.38, value, ha="center", va="center", fontsize=19,
             color=color, fontweight="bold", transform=ax.transAxes)
-    ax.text(0.5, 0.18, subtitle, ha="center", va="center", fontsize=7.5,
-            color="#6b7280", transform=ax.transAxes)
+    ax.text(0.5, 0.14, subtitle, ha="center", va="center", fontsize=7,
+            color=MUTED, transform=ax.transAxes)
 
 # ---- Dashboard overview image ----
-fig = plt.figure(figsize=(14, 8), dpi=150)
+fig = plt.figure(figsize=(15, 8.5), dpi=200)
 fig.patch.set_facecolor("white")
-gs = GridSpec(4, 4, figure=fig, wspace=0.15, hspace=0.3,
-              left=0.02, right=0.98, top=0.92, bottom=0.06)
+gs = GridSpec(4, 4, figure=fig, wspace=0.18, hspace=0.35,
+              left=0.015, right=0.985, top=0.90, bottom=0.05)
 
 # Title
-fig.text(0.02, 0.965, "Hospital Staffing Operations Dashboard", fontsize=16,
+fig.text(0.015, 0.965, "Hospital Staffing Operations Dashboard", fontsize=17,
          fontweight="bold", color=NAVY)
-fig.text(0.02, 0.935, "Staffing gaps · Overtime · Agency spend · Patient-to-staff ratio",
-         fontsize=9, color="#6b7280")
+fig.text(0.015, 0.930, "Staffing gaps · Overtime · Agency spend · Patient-to-staff ratio",
+         fontsize=9, color=MUTED)
 
-# KPI cards (top row)
+# KPI cards (top row, 2x3 grid)
 kpi_vals = {
     "Shifts Analyzed": (f"{len(rows):,}", "Jan–Jun 2025"),
     "Understaffed": (f"{100*len([r for r in rows if r['staff_actual'] < r['staff_scheduled']])/len(rows):.1f}%", "of all shifts"),
@@ -86,60 +103,69 @@ for (title, (val, sub)), (r, c), color in zip(kpi_vals.items(), kpi_positions, c
 # Chart 1: Staffing gap by unit (bar)
 ax1 = fig.add_subplot(gs[2:, 0:2])
 unit_gaps = {u: sum(r["gap"] for r in rows if r["unit"] == u) / sum(1 for r in rows if r["unit"] == u) for u in units}
-ax1.bar(units, list(unit_gaps.values()), color=BLUE, width=0.6)
+bars = ax1.bar(units, list(unit_gaps.values()), color=BLUE, width=0.6, edgecolor="none")
 ax1.set_title("Avg Staffing Gap by Unit", fontsize=11, fontweight="bold", color=NAVY, loc="left")
 ax1.set_ylabel("Scheduled − Actual", fontsize=9)
 ax1.tick_params(axis='both', labelsize=8)
 ax1.spines["top"].set_visible(False)
 ax1.spines["right"].set_visible(False)
+ax1.grid(axis="y", color=GRAY, linewidth=0.6, alpha=0.6)
+ax1.set_axisbelow(True)
 
 # Chart 2: Overtime by month (line)
 ax2 = fig.add_subplot(gs[2:, 2:])
 ot_by_month = [sum(r["overtime_hours"] for r in rows if r["month"] == m) for m in months]
-ax2.plot(months, ot_by_month, marker="o", color=BLUE, linewidth=2, markersize=4)
+ax2.plot(months, ot_by_month, marker="o", color=BLUE, linewidth=2.2, markersize=5)
+ax2.fill_between(months, ot_by_month, color=BLUE, alpha=0.1)
 ax2.set_title("Overtime Hours by Month", fontsize=11, fontweight="bold", color=NAVY, loc="left")
 ax2.set_ylabel("OT Hours", fontsize=9)
 ax2.tick_params(axis='both', labelsize=8)
 ax2.spines["top"].set_visible(False)
 ax2.spines["right"].set_visible(False)
+ax2.grid(axis="y", color=GRAY, linewidth=0.6, alpha=0.6)
+ax2.set_axisbelow(True)
 plt.setp(ax2.get_xticklabels(), rotation=45)
 
 # Footer
-fig.text(0.02, 0.02, "Data: Synthetic staffing dataset · Built with Tableau/Power BI · Not real hospital data",
-         fontsize=7.5, color="#9ca3af")
+fig.text(0.015, 0.015, "Data: Synthetic staffing dataset · Mockup designed for Tableau / Power BI · Not real hospital data",
+         fontsize=7, color=MUTED)
 
 plt.savefig("images/dashboard_overview.png", bbox_inches="tight", facecolor="white")
 plt.close()
 
 # ---- Chart: Patient-to-staff by unit ----
-fig2, ax = plt.subplots(figsize=(7, 3.5), dpi=150)
+fig2, ax = plt.subplots(figsize=(7.5, 3.8), dpi=200)
 pts_by_unit = [sum(r["patient_to_staff"] for r in rows if r["unit"] == u) / sum(1 for r in rows if r["unit"] == u) for u in units]
 colors_bar = [RED if v > 2.5 else ORANGE if v > 2.0 else BLUE for v in pts_by_unit]
-bars = ax.bar(units, pts_by_unit, color=colors_bar, width=0.6)
+bars = ax.bar(units, pts_by_unit, color=colors_bar, width=0.6, edgecolor="none")
 ax.set_title("Patient-to-Staff Ratio by Unit", fontsize=12, fontweight="bold", color=NAVY)
 ax.set_ylabel("Patients per Staff", fontsize=10)
-ax.set_ylim(0, max(pts_by_unit) * 1.25)
+ax.set_ylim(0, max(pts_by_unit) * 1.3)
 for b, v in zip(bars, pts_by_unit):
-    ax.text(b.get_x() + b.get_width()/2, v + 0.05, f"{v:.2f}", ha="center", fontsize=9, color=DARK_TEXT)
+    ax.text(b.get_x() + b.get_width()/2, v + 0.05, f"{v:.2f}", ha="center", fontsize=9, color=INK)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
+ax.grid(axis="y", color=GRAY, linewidth=0.6, alpha=0.6)
+ax.set_axisbelow(True)
 ax.tick_params(labelsize=9)
 plt.tight_layout()
 plt.savefig("images/patient_staff_ratio.png", bbox_inches="tight", facecolor="white")
 plt.close()
 
 # ---- Chart: Cost by shift type ----
-fig3, ax = plt.subplots(figsize=(7, 3.5), dpi=150)
+fig3, ax = plt.subplots(figsize=(7.5, 3.8), dpi=200)
 stypes = ["Day", "Evening", "Night"]
 costs = [sum(r["labor_cost_usd"] for r in rows if r["shift_type"] == s) for s in stypes]
-bars = ax.bar(stypes, costs, color=[BLUE, ORANGE, RED], width=0.6)
+bars = ax.bar(stypes, costs, color=[BLUE, ORANGE, RED], width=0.6, edgecolor="none")
 ax.set_title("Labor Cost by Shift Type", fontsize=12, fontweight="bold", color=NAVY)
 ax.set_ylabel("Total Cost (USD)", fontsize=10)
-ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, p: f"${x:,.0f}"))
+ax.yaxis.set_major_formatter(FuncFormatter(lambda x, p: f"${x:,.0f}"))
 for b, v in zip(bars, costs):
-    ax.text(b.get_x() + b.get_width()/2, v + 10000, f"${v:,.0f}", ha="center", fontsize=9, color=DARK_TEXT)
+    ax.text(b.get_x() + b.get_width()/2, v + max(costs)*0.02, f"${v:,.0f}", ha="center", fontsize=9, color=INK)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
+ax.grid(axis="y", color=GRAY, linewidth=0.6, alpha=0.6)
+ax.set_axisbelow(True)
 ax.tick_params(labelsize=9)
 plt.tight_layout()
 plt.savefig("images/cost_by_shift.png", bbox_inches="tight", facecolor="white")

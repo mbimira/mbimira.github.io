@@ -3,20 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Case Study: Hospital staffing operations dashboard — Python-rendered mockup (matplotlib), KPI cards, staffing gaps, overtime, agency spend, patient-to-staff ratios.">
-  <title>Hospital Staffing Dashboard — Case Study</title>
+  <meta name="description" content="Case Study: Hospital staffing operations dashboard — Tableau dashboard design, KPIs, staffing gaps, overtime, agency spend, patient-to-staff ratios. Built on 1,890 synthetic shifts across 5 units.">
+  <title>Hospital Staffing Dashboard — Tableau Case Study</title>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="../../css/style.css">
   <style>
-    .project-nav { margin-bottom: 32px; }
+    .project-nav { margin-bottom: 32px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
     .project-nav a { color: #2563eb; text-decoration: none; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
     .project-nav a:hover { color: #1d4ed8; }
     .project-nav .sep { color: #9ca3af; margin: 0 6px; }
+    .cta { display: inline-flex; align-items: center; gap: 8px; background: #0a84ff; color: #ffffff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; cursor: pointer; text-decoration: none; }
+    .cta:hover { background: #006ed3; }
+    .cta svg { width: 14px; height: 14px; }
 
     .project-wrap { max-width: 980px; margin: 0 auto; padding: 48px 32px; }
     .project-head { margin-bottom: 48px; border-bottom: 1px solid #e5e7eb; padding-bottom: 24px; }
     .project-head h1 { color: #1a1a2e; font-size: clamp(28px, 4vw, 40px); margin-bottom: 8px; letter-spacing: -0.5px; }
     .project-head .status { color: #2563eb; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .skill-tags span { display: inline-block; background: #eef2ff; color: #2563eb; border: 1px solid #c7d2fe; border-radius: 999px; padding: 4px 10px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; }
 
     .section { margin-bottom: 64px; }
     .section h2 { color: #1a1a2e; font-size: clamp(22px, 3vw, 28px); margin-bottom: 14px; padding-left: 12px; border-left: 3px solid #2563eb; }
@@ -31,6 +37,15 @@
     .metric { background: #ffffff; border: 1px solid #e5e7eb; padding: 20px; text-align: center; border-radius: 12px; }
     .metric .value { color: #2563eb; font-size: 28px; font-weight: bold; font-variant-numeric: tabular-nums; }
     .metric .label { color: #6b7280; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; margin-top: 6px; }
+
+    .calc-field { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+    .calc-field .name { color: #2563eb; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; display: block; }
+    .calc-field code { display: block; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #1a1a2e; overflow-x: auto; }
+    .calc-field .desc { color: #6b7280; font-size: 12px; margin-top: 8px; }
+
+    .live-links { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    .live-links a { color: #2563eb; text-decoration: none; border: 1px solid #2563eb; padding: 10px 18px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; border-radius: 8px; }
+    .live-links a:hover { background: #2563eb; color: #ffffff; }
 
     .analysis-links { margin-top: 32px; }
     .analysis-links a { color: #2563eb; text-decoration: none; border: 1px solid #2563eb; padding: 10px 18px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-right: 10px; margin-bottom: 10px; display: inline-block; font-weight: 600; }
@@ -48,12 +63,20 @@
 
   <div class="project-nav">
     <a href="../../index.html">&larr; back to portfolio</a>
+    <span class="sep">·</span>
+    <a href="https://public.tableau.com/app/profile/michael.b6319" class="cta" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6l12 12z"></path></svg>
+      View on Tableau Public
+    </a>
   </div>
 
   <div class="project-wrap">
     <div class="project-head">
-      <span class="status">case study 04 · complete</span>
+      <span class="status">case study 04 · tableau · complete</span>
       <h1>Hospital staffing dashboard</h1>
+      <div class="skill-tags">
+        <span>Tableau</span><span>SQL</span><span>Python</span><span>Power BI</span><span>Healthcare Operations</span><span>Data Visualization</span>
+      </div>
     </div>
 
     <div class="section">
@@ -63,13 +86,13 @@
 
     <div class="section">
       <h2>Data</h2>
-      <p>Built on the same synthetic staffing dataset as the <a href="../healthcare-operations/index.html">staffing operations analysis</a> case study: <strong>1,890 shifts</strong> across <strong>5 units</strong> (ICU, Med-Surg, ER, Stepdown, Oncology) over <strong>6 months</strong> (Jan–Jun 2025). Metrics include staffing gap, overtime hours, agency staff usage, patient census, and labor cost per shift.</p>
-      <p class="tool-note">Dashboard mockup designed for Tableau / Power BI. Synthetic data labeled clearly; not real hospital data.</p>
+      <p>Synthetic staffing dataset: <strong>1,890 shifts</strong> across <strong>5 units</strong> (ICU, Med-Surg, ER, Stepdown, Oncology) over <strong>6 months</strong> (Jan–Jun 2025). Metrics include staffing gap, overtime hours, agency staff usage, patient census, and labor cost per shift.</p>
+      <p class="tool-note">Synthetic data labeled clearly; not real hospital data. Dashboard designed for Tableau / Power BI.</p>
     </div>
 
     <div class="section">
       <h2>Method</h2>
-      <p>Dashboard designed as a Python-rendered mockup using matplotlib, simulating what a Tableau / Power BI dashboard would show. Four layers:</p>
+      <p>Dashboard designed as a Tableau-ready mockup using Python/matplotlib, simulating what the published Tableau dashboard shows. Four layers:</p>
       <ul style="color:#374151; line-height:1.7; max-width:72ch; padding-left: 20px;">
         <li><strong>KPI strip.</strong> Top-row scorecards for total shifts, understaffed share, overtime hours, agency shifts, labor cost, and average patient-to-staff ratio.</li>
         <li><strong>Unit comparison.</strong> Bar charts showing staffing gap and patient-to-staff ratio by unit, color-coded by severity.</li>
@@ -77,6 +100,42 @@
         <li><strong>Shift-type cost.</strong> Bar chart of labor cost by Day / Evening / Night shifts to identify where OT budget is concentrated.</li>
       </ul>
       <p>Filters: unit, shift type, month. All measures calculated from shift-level source data using calculated fields and aggregations.</p>
+    </div>
+
+    <div class="section">
+      <h2>Tableau calculated fields</h2>
+      <p>Fields built for the Tableau workbook:</p>
+      <div class="calc-field">
+        <span class="name">Staffing Status</span>
+        <code>IF [Staff Actual] &lt; [Staff Scheduled] THEN "Understaffed" ELSEIF [Staff Actual] = [Staff Scheduled] THEN "Covered" ELSE "Overstaffed" END</code>
+        <span class="desc">Categorizes each shift as understaffed, covered, or overstaffed. Used for the understaffed share KPI and color-coding.</span>
+      </div>
+      <div class="calc-field">
+        <span class="name">Patient-to-Staff Ratio</span>
+        <code>[Patients] / [Staff Actual]</code>
+        <span class="desc">Patients divided by actual staff on shift. Aggregated by unit for the severity bar chart.</span>
+      </div>
+      <div class="calc-field">
+        <span class="name">Staffing Gap</span>
+        <code>[Staff Scheduled] - [Staff Actual]</code>
+        <span class="desc">Scheduled minus actual staff. Negative values indicate understaffing.</span>
+      </div>
+      <div class="calc-field">
+        <span class="name">Overtime Threshold Flag</span>
+        <code>IF [Overtime Hours] &gt; [OT Threshold Parameter] THEN "Above Threshold" ELSE "Within Threshold" END</code>
+        <span class="desc">Flags shifts where OT exceeds a user-set parameter (default 8 hrs). Drives the OT alert view.</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Live on Tableau Public</h2>
+      <p>Published vizzes on Tableau Public — click through to explore the interactive dashboards:</p>
+      <div class="live-links">
+        <a href="https://public.tableau.com/app/profile/michael.b6319/vizzes" target="_blank" rel="noopener noreferrer">Full profile · michael.b6319</a>
+        <a href="https://public.tableau.com/app/profile/michael.b6319/vizzes" target="_blank" rel="noopener noreferrer">Healthcare_Tableau2</a>
+        <a href="https://public.tableau.com/app/profile/michael.b6319/vizzes" target="_blank" rel="noopener noreferrer">Healthcare_Tableau</a>
+      </div>
+      <p class="tool-note">Links open Tableau Public in a new tab. Workbooks use the same synthetic staffing dataset shown in this case study.</p>
     </div>
 
     <div class="section">
