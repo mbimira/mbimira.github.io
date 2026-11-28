@@ -57,7 +57,7 @@ story.append(HRFlowable(width="100%", thickness=1, color=BLUE, spaceAfter=10))
 # 1. Overview
 story.append(Paragraph("1. Overview", h2))
 story.append(Paragraph(
-    "A Tableau-ready dashboard for hospital operations leaders to monitor staffing health across "
+    "A Tableau-ready dashboard design for hospital operations leaders to monitor staffing health across "
     "five units. Replaces manual multi-system reporting with a single view of staffing gaps, overtime, "
     "agency spend, and patient-to-staff ratios.", body))
 story.append(Paragraph(
@@ -87,10 +87,10 @@ calc_rows = [
      "Patients per actual staff member; aggregated by unit for severity bar chart"],
     ["Staffing Gap",
      "[Staff Scheduled] - [Staff Actual]",
-     "Scheduled minus actual staff; negative = understaffed"],
+     "Scheduled minus actual staff; positive = understaffed"],
     ["Overtime Threshold Flag",
-     'IF [Overtime Hours] &gt; [OT Threshold Parameter] THEN "Above Threshold"<br/>ELSE "Within Threshold" END',
-     "Flags shifts exceeding user-set OT parameter (default 8 hrs)"],
+     'IF [Overtime Hours] &gt; [OT Threshold] THEN "Above Threshold"<br/>ELSE "Within Threshold" END',
+     "Flags shifts exceeding user-set OT parameter (default 6 hrs)"],
 ]
 
 calc_data = [[Paragraph(f"<b>{c}</b>", body) if i == 0 else Paragraph(c, body) for c in row] for i, row in enumerate(calc_rows)]
@@ -112,8 +112,7 @@ story.append(calc_table)
 story.append(Paragraph("4. Parameters", h2))
 param_rows = [
     ["Parameter", "Type", "Allowed Values", "Default", "Used In"],
-    ["OT Threshold", "Float", "Any positive number", "8", "Overtime Threshold Flag"],
-    ["Staffing Target", "Integer", "Any positive number", "100%", "Staffing gap KPI band"],
+    ["OT Threshold", "Float", "Any positive number", "6", "Overtime Threshold Flag"],
 ]
 param_data = [[Paragraph(f"<b>{c}</b>", body) if i == 0 else Paragraph(c, body) for c in row] for i, row in enumerate(param_rows)]
 param_table = Table(param_data, colWidths=[1.3*inch, 0.7*inch, 1.9*inch, 0.8*inch, 1.9*inch])
@@ -158,7 +157,7 @@ story.append(Paragraph("6. Dashboard Layout", h2))
 story.append(Paragraph(
     "Single dashboard, ~1000×700 px, tiled layout:", body))
 layout_items = [
-    "Top row: 6 KPI scorecards (2×3 grid)",
+    "Top row: 6 KPI scorecards (2×3 grid) + data freshness panel",
     "Middle-left: Staffing Gap by Unit bar chart",
     "Middle-right: Overtime by Month line chart",
     "Bottom-left: Patient-to-Staff by Unit bar chart",
@@ -196,8 +195,8 @@ story.append(filter_table)
 story.append(Paragraph("8. Expected Insights", h2))
 insight_items = [
     "ER is the staffing pressure point — highest patient-to-staff ratio (2.94) and most agency shifts (78)",
-    "ICU drives overtime — highest OT hours (979) across all units",
-    "Evening shifts cost the most — $609,946 labor cost, highest of Day / Evening / Night",
+    "Understaffed share — about 60% of shifts run with fewer staff than scheduled",
+    "Shift-type cost spread — Evening ($609,946), Day ($607,881), Night ($597,617) are within $2,065 of each other",
     "Understaffed share of all shifts quantified at a glance via KPI card",
 ]
 story.append(ListFlowable(

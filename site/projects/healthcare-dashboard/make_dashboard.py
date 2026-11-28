@@ -50,18 +50,20 @@ with open("../healthcare-operations/staffing_shifts.csv") as f:
 units = ["ICU", "Med-Surg", "ER", "Stepdown", "Oncology"]
 months = sorted(set(r["month"] for r in rows))
 
-# ---- Helper: KPI card ----
+# ---- Helper: KPI card with clean left accent bar ----
 def kpi_card(ax, title, value, subtitle, color=BLUE):
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
+    # Card background
     ax.add_patch(mpatches.FancyBboxPatch(
         (0.03, 0.05), 0.94, 0.90,
         boxstyle="round,pad=0.01,rounding_size=0.10",
         facecolor="white", edgecolor=BORDER, linewidth=1
     ))
+    # Clean full-height left accent bar (replaces corner blobs)
     ax.add_patch(mpatches.FancyBboxPatch(
-        (0.03, 0.78), 0.06, 0.14,
+        (0.03, 0.05), 0.05, 0.90,
         boxstyle="round,pad=0.01,rounding_size=0.06",
         facecolor=color, edgecolor="none"
     ))
@@ -84,12 +86,12 @@ fig.text(0.015, 0.965, "Hospital Staffing Operations Dashboard", fontsize=17,
 fig.text(0.015, 0.930, "Staffing gaps · Overtime · Agency spend · Patient-to-staff ratio",
          fontsize=9, color=MUTED)
 
-# KPI cards (top row, 2x3 grid)
+# KPI cards (top row, 2x3 grid) + data freshness panel in top-right
 kpi_vals = {
     "Shifts Analyzed": (f"{len(rows):,}", "Jan–Jun 2025"),
     "Understaffed": (f"{100*len([r for r in rows if r['staff_actual'] < r['staff_scheduled']])/len(rows):.1f}%", "of all shifts"),
     "Overtime Hours": (f"{sum(r['overtime_hours'] for r in rows):,.0f}", "6-month total"),
-    "Agency Shifts": (f"{sum(r['agency_staff'] for r in rows)}", "unfilled coverage"),
+    "Agency Shifts": (f"{sum(r['agency_staff'] for r in rows)}", "agency-filled"),
     "Labor Cost": (f"${sum(r['labor_cost_usd'] for r in rows):,.0f}", "6-month total"),
     "Avg Patient:Staff": (f"{sum(r['patient_to_staff'] for r in rows)/len(rows):.2f}", "across all units"),
 }
@@ -99,6 +101,23 @@ colors = [BLUE, RED, ORANGE, ORANGE, BLUE, GREEN]
 for (title, (val, sub)), (r, c), color in zip(kpi_vals.items(), kpi_positions, colors):
     ax = fig.add_subplot(gs[r, c])
     kpi_card(ax, title, val, sub, color)
+
+# Top-right panel: Data freshness (fills previously empty area)
+ax_fresh = fig.add_subplot(gs[0:2, 3])
+ax_fresh.set_xlim(0, 1)
+ax_fresh.set_ylim(0, 1)
+ax_fresh.axis("off")
+ax_fresh.add_patch(mpatches.FancyBboxPatch(
+    (0.05, 0.08), 0.90, 0.84,
+    boxstyle="round,pad=0.01,rounding_size=0.10",
+    facecolor="#f8fafc", edgecolor=BORDER, linewidth=1
+))
+ax_fresh.text(0.5, 0.62, "Data Freshness", ha="center", va="center", fontsize=9,
+              color=MUTED, fontweight="600", transform=ax_fresh.transAxes)
+ax_fresh.text(0.5, 0.38, "Jan–Jun 2025", ha="center", va="center", fontsize=16,
+              color=BLUE, fontweight="bold", transform=ax_fresh.transAxes)
+ax_fresh.text(0.5, 0.18, "Updated monthly", ha="center", va="center", fontsize=7,
+              color=MUTED, transform=ax_fresh.transAxes)
 
 # Chart 1: Staffing gap by unit (bar)
 ax1 = fig.add_subplot(gs[2:, 0:2])

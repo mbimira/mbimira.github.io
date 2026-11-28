@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Case Study: Hospital staffing operations dashboard — Tableau dashboard design, KPIs, staffing gaps, overtime, agency spend, patient-to-staff ratios. Built on 1,890 synthetic shifts across 5 units.">
+  <meta name="description" content="Case Study: Hospital staffing operations dashboard — Tableau dashboard design plan, KPIs, staffing gaps, overtime, agency spend, patient-to-staff ratios. Built on 1,890 synthetic shifts across 5 units.">
   <title>Hospital Staffing Dashboard — Tableau Case Study</title>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="../../css/style.css">
@@ -57,6 +57,7 @@
     .tool-note { color: #6b7280; font-size: 12px; font-style: italic; margin-top: 16px; }
     .dashboard-mock { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 24px; display: flex; flex-direction: column; align-items: center; }
     .dashboard-mock img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .plan-badge { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; border-radius: 999px; padding: 4px 10px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; margin-left: 8px; }
   </style>
 </head>
 <body>
@@ -72,7 +73,7 @@
 
   <div class="project-wrap">
     <div class="project-head">
-      <span class="status">case study 04 · tableau · complete</span>
+      <span class="status">case study 04 · tableau · plan</span><span class="plan-badge">not yet built</span>
       <h1>Hospital staffing dashboard</h1>
       <div class="skill-tags">
         <span>Tableau</span><span>SQL</span><span>Python</span><span>Power BI</span><span>Healthcare Operations</span><span>Data Visualization</span>
@@ -81,7 +82,8 @@
 
     <div class="section">
       <h2>Problem</h2>
-      <p>Hospital operations leaders needed a single view of staffing health across five units. Shift supervisors and administrators were pulling data from multiple systems — scheduling, timekeeping, agency staffing, and patient census — making it hard to spot understaffing trends, overtime spikes, and agency spend in real time.</p>
+      <p>Hospital operations leaders need a single view of staffing health across five units. Shift supervisors and administrators pull data from multiple systems — scheduling, timekeeping, agency staffing, and patient census — making it hard to spot understaffing trends, overtime spikes, and agency spend in real time.</p>
+      <p class="tool-note">This is a dashboard design plan based on a synthetic dataset. The Tableau workbook described here has not been built yet.</p>
     </div>
 
     <div class="section">
@@ -92,19 +94,19 @@
 
     <div class="section">
       <h2>Method</h2>
-      <p>Dashboard designed as a Tableau-ready mockup using Python/matplotlib, simulating what the published Tableau dashboard shows. Four layers:</p>
+      <p>Dashboard design planned as a Tableau-ready mockup using Python/matplotlib, simulating what the Tableau dashboard would show. Four layers:</p>
       <ul style="color:#374151; line-height:1.7; max-width:72ch; padding-left: 20px;">
         <li><strong>KPI strip.</strong> Top-row scorecards for total shifts, understaffed share, overtime hours, agency shifts, labor cost, and average patient-to-staff ratio.</li>
         <li><strong>Unit comparison.</strong> Bar charts showing staffing gap and patient-to-staff ratio by unit, color-coded by severity.</li>
         <li><strong>Time trends.</strong> Line chart of overtime hours by month to spot seasonal or scheduling-pattern spikes.</li>
-        <li><strong>Shift-type cost.</strong> Bar chart of labor cost by Day / Evening / Night shifts to identify where OT budget is concentrated.</li>
+        <li><strong>Shift-type cost.</strong> Bar chart of labor cost by Day / Evening / Night shifts to identify where labor budget is concentrated.</li>
       </ul>
       <p>Filters: unit, shift type, month. All measures calculated from shift-level source data using calculated fields and aggregations.</p>
     </div>
 
     <div class="section">
-      <h2>Tableau calculated fields</h2>
-      <p>Fields built for the Tableau workbook:</p>
+      <h2>Tableau calculated fields (planned)</h2>
+      <p>Fields to build in the Tableau workbook:</p>
       <div class="calc-field">
         <span class="name">Staffing Status</span>
         <code>IF [Staff Actual] &lt; [Staff Scheduled] THEN "Understaffed" ELSEIF [Staff Actual] = [Staff Scheduled] THEN "Covered" ELSE "Overstaffed" END</code>
@@ -118,24 +120,29 @@
       <div class="calc-field">
         <span class="name">Staffing Gap</span>
         <code>[Staff Scheduled] - [Staff Actual]</code>
-        <span class="desc">Scheduled minus actual staff. Negative values indicate understaffing.</span>
+        <span class="desc">Scheduled minus actual staff. Positive values indicate understaffing (more scheduled than showed).</span>
       </div>
       <div class="calc-field">
         <span class="name">Overtime Threshold Flag</span>
-        <code>IF [Overtime Hours] &gt; [OT Threshold Parameter] THEN "Above Threshold" ELSE "Within Threshold" END</code>
-        <span class="desc">Flags shifts where OT exceeds a user-set parameter (default 8 hrs). Drives the OT alert view.</span>
+        <code>IF [Overtime Hours] &gt; [OT Threshold] THEN "Above Threshold" ELSE "Within Threshold" END</code>
+        <span class="desc">Flags shifts where OT exceeds a user-set parameter (default 6 hrs). Drives the OT alert view.</span>
       </div>
     </div>
 
     <div class="section">
-      <h2>Live on Tableau Public</h2>
-      <p>Published vizzes on Tableau Public — click through to explore the interactive dashboards:</p>
+      <h2>Parameters (planned)</h2>
+      <ul style="color:#374151; line-height:1.7; max-width:72ch; padding-left: 20px;">
+        <li><strong>OT Threshold</strong> (Float, default 6) — used in the Overtime Threshold Flag calculated field.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Tableau Public</h2>
+      <p>My Tableau Public profile is linked below. I have not yet verified that the published vizzes contain these four calculated fields or match these charts. If they do, this page becomes a case study; if not, it remains a design plan.</p>
       <div class="live-links">
-        <a href="https://public.tableau.com/app/profile/michael.b6319/vizzes" target="_blank" rel="noopener noreferrer">Full profile · michael.b6319</a>
-        <a href="https://public.tableau.com/app/profile/michael.b6319/vizzes" target="_blank" rel="noopener noreferrer">Healthcare_Tableau2</a>
-        <a href="https://public.tableau.com/app/profile/michael.b6319/vizzes" target="_blank" rel="noopener noreferrer">Healthcare_Tableau</a>
+        <a href="https://public.tableau.com/app/profile/michael.b6319" target="_blank" rel="noopener noreferrer">Profile · michael.b6319</a>
       </div>
-      <p class="tool-note">Links open Tableau Public in a new tab. Workbooks use the same synthetic staffing dataset shown in this case study.</p>
+      <p class="tool-note">Send me your individual viz URLs and I'll link them here directly.</p>
       <div class="download-box" style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:16px;margin-top:16px;">
         <span class="name" style="display:block;color:#2563eb;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;font-size:13px;">Download workbook spec</span>
         <a href="Tableau_Workbook_Spec_Hospital_Staffing.pdf" download style="color:#2563eb;text-decoration:none;border:1px solid #2563eb;padding:8px 14px;font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:600;border-radius:8px;display:inline-block;">PDF spec →</a>
@@ -155,12 +162,12 @@
       </div>
       <div class="chart-panel">
         <img src="images/cost_by_shift.png" alt="Labor cost by shift type bar chart">
-        <div class="chart-caption">Figure 3: Labor cost by shift type — Evening shifts most expensive</div>
+        <div class="chart-caption">Figure 3: Labor cost by shift type — Day / Evening / Night comparison</div>
       </div>
     </div>
 
     <div class="section">
-      <h2>Result</h2>
+      <h2>Expected results</h2>
       <div class="metrics-grid">
         <div class="metric">
           <div class="value">6</div>
@@ -178,8 +185,8 @@
       <p>The dashboard consolidates six KPIs and three charts into one view, replacing manual multi-system reporting. Key insights visible at a glance:</p>
       <ul style="color:#374151; line-height:1.7; max-width:72ch; padding-left: 20px;">
         <li><strong>ER is the staffing pressure point.</strong> Highest patient-to-staff ratio (2.94) and most agency shifts (78).</li>
-        <li><strong>ICU drives overtime.</strong> Highest OT hours (979) across all units.</li>
-        <li><strong>Evening shifts cost the most.</strong> $609,946 in labor cost — highest of Day / Evening / Night.</li>
+        <li><strong>Understaffed share.</strong> About 60% of shifts run with fewer staff than scheduled.</li>
+        <li><strong>Shift-type cost spread.</strong> Evening ($609,946), Day ($607,881), and Night ($597,617) are within $2,065 of each other — no dramatic gap.</li>
       </ul>
     </div>
 
@@ -187,7 +194,7 @@
       <h2>Recommendations</h2>
       <ul style="color:#374151; line-height:1.7; max-width:72ch; padding-left: 20px;">
         <li>Set unit-level staffing targets based on the dashboard's baseline gaps.</li>
-        <li>Add an overtime threshold alert (e.g., flag when weekly OT exceeds 800 hrs).</li>
+        <li>Add an overtime threshold alert (e.g., flag when monthly OT exceeds 800 hrs).</li>
         <li>Review ER baseline staffing and float-pool coverage given the 2.94 patient-to-staff ratio.</li>
         <li>Use the shift-type cost view to evaluate staggered start times for evening coverage.</li>
       </ul>
@@ -195,7 +202,7 @@
 
     <div class="section">
       <h2>Limitations</h2>
-      <p>This is a static mockup of a Tableau / Power BI dashboard, not a live published dashboard. The underlying data is synthetic and labeled as such. Real deployment would connect to live scheduling, timekeeping, and HR systems with appropriate data governance and access controls.</p>
+      <p>This is a static mockup and design plan of a Tableau / Power BI dashboard, not a live published dashboard. The underlying data is synthetic and labeled as such. Real deployment would connect to live scheduling, timekeeping, and HR systems with appropriate data governance and access controls.</p>
     </div>
 
     <div class="analysis-links">
