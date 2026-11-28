@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Case Study: Hospital staffing operations dashboard — Tableau dashboard design plan, KPIs, staffing gaps, overtime, agency spend, patient-to-staff ratios. Built on 1,890 synthetic shifts across 5 units.">
-  <title>Hospital Staffing Dashboard — Tableau Case Study</title>
+  <meta name="description" content="Design plan: Hospital staffing operations dashboard — Tableau dashboard design, KPIs, staffing gaps, overtime, agency spend, patient-to-staff ratios. Built on 1,890 synthetic shifts across 5 units.">
+  <title>Hospital Staffing Dashboard — Tableau Design Plan</title>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="../../css/style.css">
   <style>
@@ -67,13 +67,13 @@
     <span class="sep">·</span>
     <a href="https://public.tableau.com/app/profile/michael.b6319" class="cta" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6l12 12z"></path></svg>
-      View on Tableau Public
+      My Tableau Public profile
     </a>
   </div>
 
   <div class="project-wrap">
     <div class="project-head">
-      <span class="status">case study 04 · tableau · plan</span><span class="plan-badge">not yet built</span>
+      <span class="status">case study 04 · tableau</span><span class="plan-badge">design plan</span>
       <h1>Hospital staffing dashboard</h1>
       <div class="skill-tags">
         <span>Tableau</span><span>SQL</span><span>Python</span><span>Power BI</span><span>Healthcare Operations</span><span>Data Visualization</span>
@@ -82,8 +82,8 @@
 
     <div class="section">
       <h2>Problem</h2>
-      <p>Hospital operations leaders need a single view of staffing health across five units. Shift supervisors and administrators pull data from multiple systems — scheduling, timekeeping, agency staffing, and patient census — making it hard to spot understaffing trends, overtime spikes, and agency spend in real time.</p>
-      <p class="tool-note">This is a dashboard design plan based on a synthetic dataset. The Tableau workbook described here has not been built yet.</p>
+      <p>Hypothetical scenario: hospital operations leaders need a single view of staffing health across five units. Shift supervisors and administrators would otherwise pull data from multiple systems — scheduling, timekeeping, agency staffing, and patient census — making it hard to spot understaffing trends, overtime spikes, and agency spend in real time.</p>
+      <p class="tool-note">This is a dashboard design plan based on a synthetic dataset. The charts below are Python mockups.</p>
     </div>
 
     <div class="section">
@@ -94,14 +94,14 @@
 
     <div class="section">
       <h2>Method</h2>
-      <p>Dashboard design planned as a Tableau-ready mockup using Python/matplotlib, simulating what the Tableau dashboard would show. Four layers:</p>
+      <p>The mockup is rendered with Python/matplotlib to show what a Tableau dashboard would display. Four layers:</p>
       <ul style="color:#374151; line-height:1.7; max-width:72ch; padding-left: 20px;">
         <li><strong>KPI strip.</strong> Top-row scorecards for total shifts, understaffed share, overtime hours, agency shifts, labor cost, and average patient-to-staff ratio.</li>
         <li><strong>Unit comparison.</strong> Bar charts showing staffing gap and patient-to-staff ratio by unit, color-coded by severity.</li>
         <li><strong>Time trends.</strong> Line chart of overtime hours by month to spot seasonal or scheduling-pattern spikes.</li>
         <li><strong>Shift-type cost.</strong> Bar chart of labor cost by Day / Evening / Night shifts to identify where labor budget is concentrated.</li>
       </ul>
-      <p>Filters: unit, shift type, month. All measures calculated from shift-level source data using calculated fields and aggregations.</p>
+      <p>Planned filters: unit, shift type, month. Measures would be calculated from shift-level source data using calculated fields and aggregations.</p>
     </div>
 
     <div class="section">
@@ -137,12 +137,10 @@
     </div>
 
     <div class="section">
-      <h2>Tableau Public</h2>
-      <p>My Tableau Public profile is linked below. I have not yet verified that the published vizzes contain these four calculated fields or match these charts. If they do, this page becomes a case study; if not, it remains a design plan.</p>
+      <h2>Workbook spec and profile</h2>
       <div class="live-links">
         <a href="https://public.tableau.com/app/profile/michael.b6319" target="_blank" rel="noopener noreferrer">Profile · michael.b6319</a>
       </div>
-      <p class="tool-note">Send me your individual viz URLs and I'll link them here directly.</p>
       <div class="download-box" style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:16px;margin-top:16px;">
         <span class="name" style="display:block;color:#2563eb;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;font-size:13px;">Download workbook spec</span>
         <a href="Tableau_Workbook_Spec_Hospital_Staffing.pdf" download style="color:#2563eb;text-decoration:none;border:1px solid #2563eb;padding:8px 14px;font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:600;border-radius:8px;display:inline-block;">PDF spec →</a>
@@ -154,7 +152,7 @@
       <h2>Dashboard mockup</h2>
       <div class="dashboard-mock">
         <img src="images/dashboard_overview.png" alt="Full dashboard mockup showing KPI cards and charts">
-        <div class="chart-caption">Figure 1: Dashboard overview — KPI strip, staffing gap by unit, overtime trend, cost by shift type</div>
+        <div class="chart-caption">Figure 1: Dashboard overview — KPI strip, staffing gap by unit, overtime trend</div>
       </div>
       <div class="chart-panel">
         <img src="images/patient_staff_ratio.png" alt="Patient-to-staff ratio by unit bar chart">
@@ -171,20 +169,20 @@
       <div class="metrics-grid">
         <div class="metric">
           <div class="value">6</div>
-          <div class="label">KPIs on scorecard</div>
+          <div class="label">planned KPIs</div>
         </div>
         <div class="metric">
           <div class="value">3</div>
-          <div class="label">filter dimensions</div>
+          <div class="label">planned filters</div>
         </div>
         <div class="metric">
           <div class="value">5</div>
           <div class="label">units compared</div>
         </div>
       </div>
-      <p>The dashboard consolidates six KPIs and three charts into one view, replacing manual multi-system reporting. Key insights visible at a glance:</p>
+      <p>The planned dashboard would bring six KPIs and four charts together, reducing the need for manual multi-system reporting. In the synthetic data:</p>
       <ul style="color:#374151; line-height:1.7; max-width:72ch; padding-left: 20px;">
-        <li><strong>ER is the staffing pressure point.</strong> Highest patient-to-staff ratio (2.94) and most agency shifts (78).</li>
+        <li><strong>ER is the staffing pressure point.</strong> Highest patient-to-staff ratio (2.94) and most agency shifts (78). The ratio reflects the patient and staffing ranges used to generate the data.</li>
         <li><strong>Understaffed share.</strong> About 60% of shifts run with fewer staff than scheduled.</li>
         <li><strong>Shift-type cost spread.</strong> Evening ($609,946), Day ($607,881), and Night ($597,617) are within $2,065 of each other — no dramatic gap.</li>
       </ul>
@@ -194,9 +192,8 @@
       <h2>Recommendations</h2>
       <ul style="color:#374151; line-height:1.7; max-width:72ch; padding-left: 20px;">
         <li>Set unit-level staffing targets based on the dashboard's baseline gaps.</li>
-        <li>Add an overtime threshold alert (e.g., flag when monthly OT exceeds 800 hrs).</li>
+        <li>Add an overtime threshold alert. As an example, a monthly limit of 800 hrs would flag only June (827 hrs) in this data.</li>
         <li>Review ER baseline staffing and float-pool coverage given the 2.94 patient-to-staff ratio.</li>
-        <li>Use the shift-type cost view to evaluate staggered start times for evening coverage.</li>
       </ul>
     </div>
 

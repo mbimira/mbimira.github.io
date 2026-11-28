@@ -58,7 +58,7 @@ story.append(HRFlowable(width="100%", thickness=1, color=BLUE, spaceAfter=10))
 story.append(Paragraph("1. Overview", h2))
 story.append(Paragraph(
     "A Tableau-ready dashboard design for hospital operations leaders to monitor staffing health across "
-    "five units. Replaces manual multi-system reporting with a single view of staffing gaps, overtime, "
+    "five units. It would replace manual multi-system reporting with a single view of staffing gaps, overtime, "
     "agency spend, and patient-to-staff ratios.", body))
 story.append(Paragraph(
     "<b>Dataset:</b> staffing_shifts.csv — 1,890 shifts across 5 units (ICU, Med-Surg, ER, Stepdown, Oncology), "
@@ -157,7 +157,7 @@ story.append(Paragraph("6. Dashboard Layout", h2))
 story.append(Paragraph(
     "Single dashboard, ~1000×700 px, tiled layout:", body))
 layout_items = [
-    "Top row: 6 KPI scorecards (2×3 grid) + data freshness panel",
+    "Top row: 6 KPI scorecards (2×3 grid) + data source panel",
     "Middle-left: Staffing Gap by Unit bar chart",
     "Middle-right: Overtime by Month line chart",
     "Bottom-left: Patient-to-Staff by Unit bar chart",
@@ -197,7 +197,6 @@ insight_items = [
     "ER is the staffing pressure point — highest patient-to-staff ratio (2.94) and most agency shifts (78)",
     "Understaffed share — about 60% of shifts run with fewer staff than scheduled",
     "Shift-type cost spread — Evening ($609,946), Day ($607,881), Night ($597,617) are within $2,065 of each other",
-    "Understaffed share of all shifts quantified at a glance via KPI card",
 ]
 story.append(ListFlowable(
     [ListItem(Paragraph(i, body), leftIndent=10) for i in insight_items],

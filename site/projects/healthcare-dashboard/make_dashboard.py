@@ -86,7 +86,7 @@ fig.text(0.015, 0.965, "Hospital Staffing Operations Dashboard", fontsize=17,
 fig.text(0.015, 0.930, "Staffing gaps · Overtime · Agency spend · Patient-to-staff ratio",
          fontsize=9, color=MUTED)
 
-# KPI cards (top row, 2x3 grid) + data freshness panel in top-right
+# KPI cards (top row, 2x3 grid) + data source panel in top-right
 kpi_vals = {
     "Shifts Analyzed": (f"{len(rows):,}", "Jan–Jun 2025"),
     "Understaffed": (f"{100*len([r for r in rows if r['staff_actual'] < r['staff_scheduled']])/len(rows):.1f}%", "of all shifts"),
@@ -102,7 +102,7 @@ for (title, (val, sub)), (r, c), color in zip(kpi_vals.items(), kpi_positions, c
     ax = fig.add_subplot(gs[r, c])
     kpi_card(ax, title, val, sub, color)
 
-# Top-right panel: Data freshness (fills previously empty area)
+# Top-right panel: Data source (fills previously empty area)
 ax_fresh = fig.add_subplot(gs[0:2, 3])
 ax_fresh.set_xlim(0, 1)
 ax_fresh.set_ylim(0, 1)
@@ -112,11 +112,11 @@ ax_fresh.add_patch(mpatches.FancyBboxPatch(
     boxstyle="round,pad=0.01,rounding_size=0.10",
     facecolor="#f8fafc", edgecolor=BORDER, linewidth=1
 ))
-ax_fresh.text(0.5, 0.62, "Data Freshness", ha="center", va="center", fontsize=9,
+ax_fresh.text(0.5, 0.62, "Synthetic Data", ha="center", va="center", fontsize=9,
               color=MUTED, fontweight="600", transform=ax_fresh.transAxes)
 ax_fresh.text(0.5, 0.38, "Jan–Jun 2025", ha="center", va="center", fontsize=16,
               color=BLUE, fontweight="bold", transform=ax_fresh.transAxes)
-ax_fresh.text(0.5, 0.18, "Updated monthly", ha="center", va="center", fontsize=7,
+ax_fresh.text(0.5, 0.18, "Static sample file", ha="center", va="center", fontsize=7,
               color=MUTED, transform=ax_fresh.transAxes)
 
 # Chart 1: Staffing gap by unit (bar)
